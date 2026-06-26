@@ -1,5 +1,6 @@
 package com.example.ImageDemo.product;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -41,11 +42,12 @@ public class ProductMasterController {
     }
 
     @GetMapping("/products")
-    public String products(Model model) {
+    public String products(Model model, HttpSession session) {
 
         List<ProductMaster> productList=productMasterRepository.findAll();
+        String username = (String)session.getAttribute("username");
         model.addAttribute("products", productList);
-
+        model.addAttribute("username","Hey! "+ username);
         return "products";
     }
 

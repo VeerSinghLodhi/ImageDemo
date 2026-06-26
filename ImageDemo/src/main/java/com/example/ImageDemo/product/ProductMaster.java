@@ -14,7 +14,7 @@ public class ProductMaster {
 
     @Lob
 //    @Column(columnDefinition = "BYTEA") // For Postgres
-    @Column(columnDefinition = "LONGBLOB") // For MySql
+//    @Column(columnDefinition = "LONGBLOB") // For MySql
     private byte[] image;
 
     public Long getId() {
